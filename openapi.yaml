@@ -1,0 +1,56 @@
+
+openapi: 3.1.0
+info:
+  title: StatVault (Vercel ESM) — DatingSim Engine
+  version: "1.0.0"
+servers:
+  - url: https://YOUR-VERCEL-APP.vercel.app/api
+paths:
+  /sync:
+    post:
+      operationId: sync
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                state_b64: { type: string, nullable: true }
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: object
+  /act:
+    post:
+      operationId: act
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [state_b64, type]
+              properties:
+                state_b64: { type: string }
+                type:
+                  type: string
+                  enum: [set_week_plan, train_weekday, train_weekend, roll_after_school, ask_walk_home, walk_chat, stats, advance_day]
+                payload: { type: object }
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: object
+  /schema:
+    get:
+      operationId: schema
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: object
